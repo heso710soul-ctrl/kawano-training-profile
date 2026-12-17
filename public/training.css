@@ -1,0 +1,287 @@
+/* ============================================================
+   研修ページ（/training/ 以下）だけで使う見た目
+   色・文字・余白は style.css の変数をそのまま使っています
+   ============================================================ */
+
+/* ---------- ページの見出し部分 ---------- */
+.t-hero {
+  padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 7vw, 80px);
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, var(--mist) 0%, transparent 70%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.t-hero__inner { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.breadcrumb li:not(:last-child)::after { content: "／"; margin: 0 8px; color: var(--line); }
+.breadcrumb a { color: var(--ink-soft); }
+.breadcrumb a:hover { color: var(--leaf); }
+
+.t-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--leaf);
+  margin-bottom: 14px;
+}
+.t-hero__eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--leaf);
+}
+.t-hero__title {
+  max-width: 24em;
+  font-family: var(--font-voice);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+.t-nb { display: inline-block; }
+@media (max-width: 720px) { .t-hero__title { font-size: clamp(1.4rem, 6vw, 1.7rem); } .t-hero__title br { display: none; } }
+.t-hero__lead { max-width: var(--read); color: var(--ink); font-size: 1.02rem; line-height: 2; }
+.t-hero__lead + .t-hero__lead { margin-top: 0.8em; }
+.t-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 28px;
+}
+.t-hero__facts li {
+  border: 1px solid var(--leaf-soft);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.t-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+
+/* ---------- 本文の読みもの ---------- */
+.t-prose { max-width: var(--read); }
+.t-prose p + p { margin-top: 1em; }
+.t-prose p { line-height: 2; }
+
+/* ---------- チェックのついたリスト（こんな現場に） ---------- */
+.t-check { display: grid; gap: 12px; max-width: 46rem; }
+.t-check li {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px 16px 56px;
+  line-height: 1.8;
+}
+.t-check li::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 19px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--leaf);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.t-check li::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 25px;
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
+  transform: rotate(-45deg);
+}
+.t-check strong { color: var(--navy); }
+
+/* ---------- 番号つきのカード（理由・テーマ） ---------- */
+.t-cards {
+  counter-reset: card;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.t-cards > li {
+  counter-increment: card;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 26px 26px;
+}
+.t-cards > li::before {
+  content: counter(card, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-voice);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--sun);
+  margin-bottom: 14px;
+}
+.t-cards h3 { font-size: 1.08rem; font-weight: 700; color: var(--navy); line-height: 1.6; margin-bottom: 10px; }
+.t-cards p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.9; }
+.t-cards p + p { margin-top: 0.6em; }
+
+/* ---------- 開催プラン ---------- */
+.t-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.t-plan {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.t-plan__head {
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.t-plan__name { font-size: 1.1rem; font-weight: 700; color: var(--navy); line-height: 1.5; }
+.t-plan__time { font-size: 0.88rem; color: var(--ink-soft); margin-top: 2px; }
+.t-plan__price {
+  margin-top: 12px;
+  font-family: var(--font-voice);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.t-plan__price small { font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); margin-left: 4px; }
+.t-plan__fit { font-size: 0.9rem; color: var(--ink-soft); margin-top: 10px; line-height: 1.8; }
+.t-plan__body { padding: 18px 24px 24px; }
+.t-plan__label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--leaf); margin-bottom: 8px; }
+
+/* 時間割（時間と内容の2列） */
+.t-schedule { display: grid; gap: 0; }
+.t-schedule > div {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.t-schedule > div:first-child { border-top: 0; }
+.t-schedule dt { color: var(--leaf); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-schedule dd { color: var(--ink); }
+
+/* ---------- 「これは指導？それとも？」の事例 ---------- */
+.t-cases { display: grid; gap: 14px; max-width: 46rem; }
+.t-case {
+  background: var(--paper);
+  border: 1px solid var(--leaf-soft);
+  border-radius: 22px;
+  padding: 18px 22px;
+}
+.t-case__scene { font-family: var(--font-voice); font-weight: 500; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+.t-case__q { margin-top: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+.t-note { max-width: var(--read); color: var(--ink-soft); font-size: 0.9rem; margin-top: 20px; }
+
+/* ---------- 対応エリア・料金の小さな表 ---------- */
+.t-table { width: 100%; max-width: 46rem; border-collapse: collapse; background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.t-table th, .t-table td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.7; }
+.t-table tr:first-child th, .t-table tr:first-child td { border-top: 0; }
+.t-table th { width: 34%; font-weight: 700; color: var(--navy); background: var(--mist); font-size: 0.95rem; }
+.t-table td { font-size: 0.95rem; }
+.t-table td strong { font-family: var(--font-voice); font-size: 1.15rem; color: var(--navy); }
+@media (max-width: 560px) {
+  .t-table th, .t-table td { display: block; width: auto; }
+  .t-table td { border-top: 0; padding-top: 4px; }
+}
+
+/* ---------- よくある質問 ---------- */
+.t-faq { max-width: 46rem; display: grid; gap: 12px; }
+.t-faq details {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 22px;
+}
+.t-faq summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 18px 32px 18px 0;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.7;
+}
+.t-faq summary::-webkit-details-marker { display: none; }
+.t-faq summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--leaf);
+  border-bottom: 2px solid var(--leaf);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.t-faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.t-faq details p { padding: 0 0 20px; color: var(--ink); line-height: 1.9; }
+
+/* ---------- ほかの研修ページへのリンク ---------- */
+.t-related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.t-related a {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.t-related a:hover { border-color: var(--leaf); transform: translateY(-2px); }
+.t-related__kind { font-size: 0.8rem; font-weight: 700; color: var(--leaf); letter-spacing: 0.04em; }
+.t-related__name { display: block; margin-top: 4px; font-weight: 700; color: var(--navy); line-height: 1.6; }
+.t-related__desc { display: block; margin-top: 6px; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
+
+/* ---------- 最後のご相談案内 ---------- */
+.t-cta {
+  background: var(--navy);
+  color: #fff;
+  border-radius: calc(var(--radius) + 6px);
+  padding: clamp(32px, 5vw, 52px) clamp(24px, 5vw, 56px);
+  display: grid;
+  gap: 18px;
+}
+.t-cta__title { font-family: var(--font-voice); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.6; letter-spacing: 0.04em; }
+.t-cta p { color: rgba(255, 255, 255, 0.86); max-width: 38rem; line-height: 1.9; }
+.t-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 6px; }
+.t-cta .button { background: #fff; color: var(--navy); }
+.t-cta .button:hover { background: var(--mist); }
+.t-cta .t-cta__line { color: #fff; font-weight: 700; }
+.t-cta .t-cta__line:hover { color: var(--leaf-soft); }
+
+/* トップの研修メニューから各ページへのリンク */
+.menu-item__more { display: inline-block; margin-top: 12px; font-size: 0.92rem; font-weight: 700; }
+.menu-item__more::after { content: " →"; }
+.programs__more { margin-top: 28px; }
