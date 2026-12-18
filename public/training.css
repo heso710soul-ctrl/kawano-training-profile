@@ -222,3 +222,10 @@
 /* トップの研修メニューから各ページへのリンク */
 .menu-item__more { display: inline-block; margin-top: 12px; font-size: 0.92rem; font-weight: 700; }
 .programs__more { margin-top: 28px; }
+
+/* フッターの一文：言葉の切れ目でだけ改行する（全ページ共通） */
+.site-footer__tagline .nb { display: inline-block; }
+@media (max-width: 720px) {
+  .site-footer__about { flex: 1 1 100%; }
+  .site-footer__about p.site-footer__tagline { max-width: none; }
+}
